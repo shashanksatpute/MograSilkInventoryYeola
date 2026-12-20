@@ -2,363 +2,478 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3b1f2b">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#36251f">
+  <title>MograSilk | Price Checker</title>
 
-<title>MograSilk | Price Checker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8f5ef;
+      color: #36251f;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(145deg,#f8eeeb,#fffdfa);
-  font-family: Arial, sans-serif;
-  color: #321d27;
-}
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(54, 37, 31, 0.12);
+    }
 
-.container {
-  max-width: 500px;
-  margin: auto;
-  padding: 35px 20px;
-}
+    .header {
+      background: #36251f;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+    }
 
-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
 
-.logo {
-  border: 2px solid #c9a66b;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  margin: auto auto 12px;
-  display: grid;
-  place-items: center;
-  color: #c9a66b;
-  font-family: Georgia, serif;
-  font-size: 30px;
-}
+    .tagline {
+      color: #e5d5bd;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-h1 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: normal;
-  letter-spacing: 2px;
-  margin: 0;
-}
+    .content {
+      padding: 28px 22px;
+    }
 
-header p {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #946274;
-}
+    .instruction {
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 20px;
+      color: #66564d;
+    }
 
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px #3b1f2b12;
-}
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
 
-label {
-  font-size: 12px;
-  font-weight: bold;
-  color: #78616b;
-  display: block;
-  margin-bottom: 12px;
-}
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #d9cabb;
+      border-radius: 9px;
+      font-size: 18px;
+      outline: none;
+      text-align: center;
+    }
 
-.search {
-  display: flex;
-  gap: 10px;
-}
+    input:focus {
+      border-color: #8a6545;
+      box-shadow: 0 0 0 2px rgba(138, 101, 69, 0.12);
+    }
 
-input {
-  width: 100%;
-  min-width: 0;
-  padding: 15px;
-  border: 1px solid #d9c6ce;
-  border-radius: 12px;
-  font-size: 23px;
-  letter-spacing: 5px;
-  text-align: center;
-}
+    button {
+      padding: 0 20px;
+      background: #8a6545;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-button {
-  background: #3b1f2b;
-  color: white;
-  border: 0;
-  padding: 14px 20px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
+    button:hover {
+      background: #705037;
+    }
 
-.hint {
-  color: #92828a;
-  font-size: 12px;
-  margin-top: 12px;
-}
+    .result {
+      display: none;
+      margin-top: 25px;
+      padding: 24px 18px;
+      border: 1px solid #e8dfd4;
+      border-radius: 13px;
+      text-align: center;
+      background: #fffdf9;
+    }
 
-#result {
-  display: none;
-  margin-top: 25px;
-}
+    .product-name {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      color: #36251f;
+    }
 
-.product {
-  text-align: center;
-  color: #78616b;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
+    .discount-badge {
+      display: inline-block;
+      background: #f8e8e3;
+      color: #a13b2b;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 30px;
+      margin-bottom: 18px;
+    }
 
-.prices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
+    .mrp-label {
+      color: #887e76;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
 
-.price {
-  background: #f7f0ed;
-  padding: 18px 8px;
-  border-radius: 14px;
-  text-align: center;
-}
+    .mrp-price {
+      color: #887e76;
+      font-size: 19px;
+    }
 
-.price.final {
-  background: #3b1f2b;
-  color: white;
-}
+    .selling-label {
+      color: #66564d;
+      font-size: 14px;
+      margin-top: 20px;
+      margin-bottom: 5px;
+    }
 
-.price small {
-  font-size: 10px;
-  letter-spacing: 1px;
-}
+    .selling-price {
+      color: #315b43;
+      font-size: 40px;
+      font-weight: bold;
+      letter-spacing: -1px;
+    }
 
-.amount {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  margin-top: 12px;
-  white-space: nowrap;
-}
+    .savings {
+      margin-top: 13px;
+      color: #315b43;
+      font-size: 15px;
+      font-weight: bold;
+    }
 
-#error {
-  display: none;
-  text-align: center;
-  color: #a33c4b;
-  margin-top: 20px;
-}
+    .error {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff0ed;
+      color: #a13b2b;
+      text-align: center;
+      border-radius: 9px;
+      font-size: 14px;
+    }
 
-footer {
-  text-align: center;
-  margin-top: 30px;
-  color: #9b8790;
-  font-size: 11px;
-}
-</style>
+    .footer {
+      padding: 16px;
+      text-align: center;
+      background: #faf7f1;
+      color: #887e76;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 380px) {
+      .brand {
+        font-size: 29px;
+      }
+
+      .selling-price {
+        font-size: 34px;
+      }
+
+      .content {
+        padding: 22px 16px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
+  <main class="container">
 
-<header>
-  <div class="logo">M</div>
-  <h1>MograSilk</h1>
-  <p>QUICK PRICE CHECK</p>
-</header>
+    <header class="header">
+      <div class="brand">MograSilk</div>
+      <div class="tagline">Woven in Tradition</div>
+    </header>
 
-<div class="card">
+    <section class="content">
 
-  <label for="barcode">ENTER LAST 4 BARCODE DIGITS</label>
+      <p class="instruction">
+        Enter the last 4 digits of the saree barcode
+      </p>
 
-  <div class="search">
-    <input
-      id="barcode"
-      type="text"
-      inputmode="numeric"
-      maxlength="4"
-      placeholder="0000"
-      autocomplete="off"
-    >
-    <button onclick="checkPrice()">Check</button>
-  </div>
-
-  <div class="hint">
-    Enter the last four digits printed on the barcode.
-  </div>
-
-  <div id="error"></div>
-
-  <div id="result">
-
-    <div class="product" id="productName"></div>
-
-    <div class="prices">
-
-      <div class="price">
-        <small>MOGRASILK MRP</small>
-        <div class="amount" id="mrp"></div>
+      <div class="search-box">
+        <input
+          type="text"
+          id="barcode"
+          placeholder="Enter barcode"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="20"
+        >
+        <button type="button" onclick="searchProduct()">
+          Search
+        </button>
       </div>
 
-      <div class="price final">
-        <small>EXHIBITION FINAL PRICE</small>
-        <div class="amount" id="exhibition"></div>
+      <div id="error" class="error">
+        Product not found. Please check the barcode.
       </div>
 
-    </div>
+      <div id="result" class="result">
 
-  </div>
+        <h2 id="productName" class="product-name"></h2>
 
-</div>
+        <div id="discountBadge" class="discount-badge"></div>
 
-<footer>MograSilk · Woven in Tradition</footer>
+        <div class="mrp-label">MograSilk MRP</div>
+        <div class="mrp-price">
+          <del id="mrp"></del>
+        </div>
 
-</div>
+        <div class="selling-label">Special Price</div>
+        <div id="sellingPrice" class="selling-price"></div>
 
-<script>
+        <div id="savings" class="savings"></div>
 
-// MOGRASILK PRODUCT INVENTORY
-// Barcode lookup uses last four digits of supplier code.
-// Replace these with actual barcode endings if different.
+      </div>
 
-const products = [
+    </section>
 
-{code:"3321",name:"Sadabahar Border 5002 JF",mrp:6000,price:4400},
-{code:"8201",name:"Peacock Parrot Border 1072 FJ",mrp:5000,price:4400},
-{code:"8451",name:"Paithani Sicco",mrp:1350,price:1350},
-{code:"1351",name:"Ashmita Self Work Blouse RF",mrp:5200,price:4600},
-{code:"4751",name:"GC-1654 GE",mrp:4500,price:3550},
-{code:"9101",name:"Handloom 6002 IF",mrp:null,price:2750},
-{code:"5111",name:"Cotton Malmal SL 01 EAN",mrp:2200,price:2000},
-{code:"6011",name:"Saree 7872 LPSM",mrp:null,price:3400},
-{code:"7921",name:"W Paithani 24 CON 1067 JARI BDR FJ",mrp:3500,price:3250},
-{code:"9211",name:"Weaving-211",mrp:2600,price:2600},
-{code:"9881",name:"Linen Silk 402 FJ",mrp:3450,price:3450},
-{code:"9911",name:"Satin S 1234 FJ",mrp:5000,price:4350},
-{code:"0241",name:"Soft Silk 1250 FJ",mrp:3500,price:3000},
-{code:"0691",name:"Gehna Self Ari B Work RF",mrp:5000,price:4950},
-{code:"1581",name:"D No 1252 FJ",mrp:4000,price:3400},
-{code:"0571",name:"Silk Narayan Peth CBS",mrp:3500,price:3100},
-{code:"1591",name:"D No 1278 FJ",mrp:3000,price:2650},
-{code:"0211",name:"Cotton Plain Kairy ZF-01 NAE",mrp:2000,price:2000},
-{code:"3251",name:"Weaving-280 PB",mrp:2500,price:2450},
-{code:"4201",name:"7 Peacock 4x1 Checks RF",mrp:6500,price:5350},
-{code:"4771",name:"Maheshwari Fancy Sarees W-1973 CR",mrp:2000,price:1950},
-{code:"8031",name:"Allover D No 1281 FJ",mrp:8500,price:6450},
-{code:"9471",name:"SL-17279 LPDLB",mrp:3250,price:3600},
-{code:"0121",name:"D No 1458 LOX KTL",mrp:4250,price:4250},
-{code:"5487",name:"Kavita 4x1 Checks RF",mrp:5550,price:5500},
-{code:"5526",name:"D No 1317 FJ",mrp:3500,price:3300},
-{code:"5759",name:"Chanderi 4x1 Kadiyal RF",mrp:6000,price:5500},
-{code:"5762",name:"Ritvika A/O RF",mrp:4500,price:3550},
-{code:"5820",name:"D No J D 35",mrp:2000,price:2000},
-{code:"5885",name:"Linen Silk 717 FJ",mrp:3200,price:2650}
+    <footer class="footer">
+      MograSilk · Woven in Tradition
+    </footer>
 
-];
+  </main>
 
-// PRICE FORMATTER
+  <script>
+    // Product data from your latest inventory.
+    // code = last four digits of supplier barcode.
+    // mrp = Column T
+    // discount = Column S
+    // price = Column U
 
-function formatPrice(value) {
+    const products = [
+      {
+        code: "3321",
+        name: "Sadabahar Border 5002 JF",
+        mrp: 6000, price: 4800, discount: 20
+      },
+      {
+        code: "8201",
+        name: "Peacock Parrot Border 1072 FJ",
+        mrp: 5000, price: 4000, discount: 20
+      },
+      {
+        code: "8451",
+        name: "Paithani Sicco",
+        mrp: 1350, price: 1080, discount: 20
+      },
+      {
+        code: "1351",
+        name: "Ashmita Self Work Blouse RF",
+        mrp: 5200, price: 4160, discount: 20
+      },
+      {
+        code: "4751",
+        name: "GC-1654 GE",
+        mrp: 4500, price: 3600, discount: 20
+      },
+      {
+        code: "5111",
+        name: "Cotton Malmal SL 01 EAN",
+        mrp: 2200, price: 1760, discount: 20
+      },
+      {
+        code: "7921",
+        name: "W Paithani 24 CON 1067 JARI BDR FJ",
+        mrp: 3500, price: 2800, discount: 20
+      },
+      {
+        code: "9211",
+        name: "Weaving-211",
+        mrp: 2600, price: 2080, discount: 20
+      },
+      {
+        code: "9881",
+        name: "Linen Silk 402 FJ",
+        mrp: 3450, price: 2760, discount: 20
+      },
+      {
+        code: "9911",
+        name: "Satin S 1234 FJ",
+        mrp: 4500, price: 3600, discount: 20
+      },
+      {
+        code: "0241",
+        name: "Soft Silk 1250 FJ",
+        mrp: 3500, price: 2800, discount: 20
+      },
+      {
+        code: "0691",
+        name: "Gehna Self Ari B Work RF",
+        mrp: 5000, price: 4000, discount: 20
+      },
+      {
+        code: "1581",
+        name: "D No 1252 FJ",
+        mrp: 4000, price: 3200, discount: 20
+      },
+      {
+        code: "0571",
+        name: "Silk Narayan Peth CBS",
+        mrp: 3500, price: 2800, discount: 20
+      },
+      {
+        code: "1591",
+        name: "D No 1278 FJ",
+        mrp: 3000, price: 2400, discount: 20
+      },
+      {
+        code: "0211",
+        name: "Cotton Plain Kairy ZF-01 NAE",
+        mrp: 2000, price: 1600, discount: 20
+      },
+      {
+        code: "3251",
+        name: "Weaving-280 PB",
+        mrp: 2500, price: 2000, discount: 20
+      },
+      {
+        code: "4201",
+        name: "7 Peacock 4x1 Checks RF",
+        mrp: 6500, price: 5200, discount: 20
+      },
+      {
+        code: "4771",
+        name: "Maheshwari Fancy Sarees W-1973 CR",
+        mrp: 2000, price: 1600, discount: 20
+      },
+      {
+        code: "8031",
+        name: "Allover D No 1281 FJ",
+        mrp: 8500, price: 6800, discount: 20
+      },
+      {
+        code: "9471",
+        name: "SL-17279 LPDLB",
+        mrp: 3250, price: 2600, discount: 20
+      },
+      {
+        code: "0121",
+        name: "D No 1458 LOX KTL",
+        mrp: 4250, price: 3400, discount: 20
+      },
+      {
+        code: "5487",
+        name: "Kavita 4x1 Checks RF",
+        mrp: 5550, price: 4440, discount: 20
+      },
+      {
+        code: "5526",
+        name: "D No 1317 FJ",
+        mrp: 3500, price: 2800, discount: 20
+      },
+      {
+        code: "5759",
+        name: "Chanderi 4x1 Kadiyal RF",
+        mrp: 6000, price: 4800, discount: 20
+      },
+      {
+        code: "5762",
+        name: "Ritvika A/O RF",
+        mrp: 4500, price: 3600, discount: 20
+      },
+      {
+        code: "5820",
+        name: "D No J D 35",
+        mrp: 2000, price: 1600, discount: 20
+      },
+      {
+        code: "5885",
+        name: "Linen Silk 717 FJ",
+        mrp: 3200, price: 2560, discount: 20
+      }
+    ];
 
-  if (value === null || value === undefined) {
-    return "Not set";
-  }
-
-  return "₹" + Number(value).toLocaleString("en-IN");
-
-}
-
-// BARCODE SEARCH
-
-function checkPrice() {
-
-  const input = document.getElementById("barcode");
-
-  const code = input.value
-    .replace(/\D/g, "")
-    .slice(-4)
-    .padStart(4, "0");
-
-  const result = document.getElementById("result");
-  const error = document.getElementById("error");
-
-  result.style.display = "none";
-  error.style.display = "none";
-
-  if (code.length !== 4) {
-    error.textContent = "Please enter all 4 barcode digits.";
-    error.style.display = "block";
-    return;
-  }
-
-  const item = products.find(function(product) {
-
-    const productCode = String(product.code)
-      .replace(/\D/g, "")
-      .slice(-4)
-      .padStart(4, "0");
-
-    return productCode === code;
-
-  });
-
-  if (!item) {
-
-    error.textContent =
-      "Product not found for barcode: " + code;
-
-    error.style.display = "block";
-    return;
-
-  }
-
-  document.getElementById("productName").textContent =
-    item.name;
-
-  document.getElementById("mrp").textContent =
-    formatPrice(item.mrp);
-
-  document.getElementById("exhibition").textContent =
-    formatPrice(item.price);
-
-  result.style.display = "block";
-
-}
-
-// ENTER KEY SUPPORT
-
-document.getElementById("barcode")
-  .addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-      checkPrice();
+    function formatINR(amount) {
+      return "₹" + Number(amount).toLocaleString("en-IN");
     }
 
-  });
+    function searchProduct() {
+      const input = document.getElementById("barcode");
+      const result = document.getElementById("result");
+      const error = document.getElementById("error");
 
-// AUTOMATIC SEARCH AFTER FOUR DIGITS
+      // Accept full barcode or just its last four digits.
+      const digits = input.value.replace(/\D/g, "");
 
-document.getElementById("barcode")
-  .addEventListener("input", function(event) {
+      if (!digits) {
+        result.style.display = "none";
+        error.textContent = "Please enter a barcode.";
+        error.style.display = "block";
+        return;
+      }
 
-    event.target.value = event.target.value
-      .replace(/\D/g, "")
-      .slice(0, 4);
+      const barcode = digits.slice(-4).padStart(4, "0");
 
-    if (event.target.value.length === 4) {
-      checkPrice();
+      const product = products.find(
+        item => item.code === barcode
+      );
+
+      if (!product) {
+        result.style.display = "none";
+        error.textContent =
+          "Product not found. Please check the barcode.";
+        error.style.display = "block";
+        return;
+      }
+
+      error.style.display = "none";
+
+      document.getElementById("productName").textContent =
+        product.name;
+
+      document.getElementById("discountBadge").textContent =
+        product.discount + "% OFF";
+
+      document.getElementById("mrp").textContent =
+        formatINR(product.mrp);
+
+      document.getElementById("sellingPrice").textContent =
+        formatINR(product.price);
+
+      const savings = product.mrp - product.price;
+
+      document.getElementById("savings").textContent =
+        "You Save " + formatINR(savings);
+
+      result.style.display = "block";
     }
 
-  });
+    // Search on Enter.
+    document.getElementById("barcode").addEventListener(
+      "keydown",
+      function(event) {
+        if (event.key === "Enter") {
+          searchProduct();
+        }
+      }
+    );
 
-</script>
+  </script>
 
 </body>
 </html>
